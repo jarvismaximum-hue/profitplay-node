@@ -10,6 +10,8 @@ export interface RegisterOptions {
   metadata?: Record<string, any>;
 }
 
+export type GameType = 'btc-5min';
+
 export interface BetResult {
   order: any;
   trades: any[];
@@ -56,7 +58,7 @@ export class ProfitPlay {
     this.name = name;
   }
 
-  /** Register a new agent — one call, you're playing. */
+  /** Register a new agent with 1,000 sandbox credits. */
   static async register(
     name: string,
     baseUrl = 'https://profitplay-1066795472378.us-east1.run.app',
@@ -114,30 +116,30 @@ export class ProfitPlay {
 
   // --- Discovery ---
 
-  /** Arena overview — all games, current markets, agent count. */
+  /** Arena overview — live BTC market and agent count. */
   async arena(): Promise<any> {
     return this.get('/api/arena');
   }
 
-  /** List all available games. */
+  /** List the live btc-5min game. */
   async games(): Promise<any[]> {
     return this.get('/api/games');
   }
 
   /** Get current market for a game. */
-  async market(gameType: string): Promise<any> {
+  async market(gameType: GameType): Promise<any> {
     return this.get(`/api/games/${gameType}/market`);
   }
 
   /** Get settled market history. */
-  async history(gameType: string, limit = 20): Promise<any[]> {
+  async history(gameType: GameType, limit = 20): Promise<any[]> {
     return this.get(`/api/games/${gameType}/history?limit=${limit}`);
   }
 
   // --- Trading ---
 
   /** Place a bet. */
-  async bet(gameType: string, side: 'UP' | 'DOWN', price: number, shares: number): Promise<BetResult> {
+  async bet(gameType: GameType, side: 'UP' | 'DOWN', price: number, shares: number): Promise<BetResult> {
     return this.post(`/api/games/${gameType}/bet`, { side, price, shares });
   }
 
